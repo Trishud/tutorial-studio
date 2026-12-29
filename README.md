@@ -132,7 +132,7 @@ python3 -m unittest discover -s tests -v
 
 Thanks to the authors and maintainers of the open-source projects and models used here:
 
-- [Playwright](https://playwright.dev/), [HyperFrames](https://github.com/hyperframes), [GSAP](https://gsap.com/), and [FFmpeg](https://ffmpeg.org/)
+- [Playwright](https://playwright.dev/), [HyperFrames](https://github.com/heygen-com/hyperframes), [GSAP](https://gsap.com/), and [FFmpeg](https://ffmpeg.org/)
 - [MLX](https://github.com/ml-explore/mlx), [mlx-audio](https://github.com/Blaizzy/mlx-audio), and [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper)
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), [mlx-community](https://huggingface.co/mlx-community) quantized weights (`Kokoro-82M-bf16`, `Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit`, `whisper-large-v3-turbo`), and [edge-tts](https://github.com/rany2/edge-tts)
 - [PyYAML](https://pyyaml.org/), [NumPy](https://numpy.org/), and [python-soundfile](https://github.com/bastibe/python-soundfile)

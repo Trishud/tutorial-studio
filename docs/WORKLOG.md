@@ -1,5 +1,10 @@
 # Tutorial Studio Worklog
 
+## 2026-12-29 — Org Migration & Fix Broken HyperFrames Credit Link
+- **Repository Migration:** Aligned local remote and git author to `Trishud/tutorial-studio` (`Trishud Engineering <admin@trishud.com>`).
+- **Fixed Broken Credit Link (`docs/index.html`, `README.md`):** Replaced dead `https://github.com/hyperframes` (`HTTP 404`) with `https://github.com/heygen-com/hyperframes` (`HTTP 200`).
+- **Verification:** `unittest` (`8/8` passing), offline Kokoro TTS smoke check, and full live link audit on `https://tutorialstudio.trishud.com/`.
+
 ## 2026-12-20 (Part 2) — Premium White-Theme Studio UI & Standalone macOS App
 - **Redesigned `studio_ui/` (`index.html`, `styles.css`, `app.js`):** Rebuilt the local workbench in a crisp, layered white light theme with segmented `Visual Scenes` / `YAML Source` tabs, pill-shaped URL auto-draft omnibar, tactile toggle switches, `Pill` / `Karaoke (mlx-whisper)` caption style selector, `Auto QA` toggle, URL-driven state (`?tab=...&sb=...`), XSS-safe `textContent` rendering, and dynamic custom-voice `<option>` fallback in the Voice selector.
 - **Updated `studio_server.py`:** Wired `--caption-style` (`pill`|`karaoke`) and `--skip-qa` flags from `/api/render` into `cli.py build`.
