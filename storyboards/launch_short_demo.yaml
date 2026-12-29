@@ -1,0 +1,99 @@
+slug: launch_short_demo
+renderer: hyperframes
+orientation: vertical
+fps: 30
+
+brand:
+  name: "GridPulse"
+  tagline: "Real-Time Fleet & Energy Telemetry"
+  logo_letter: "G"
+  accent_color: "#0284c7"
+  accent_dark: "#0369a1"
+  website: "https://example.com"
+
+audio:
+  provider: kokoro
+  voice: af_heart
+  speed: 1.06
+
+youtube:
+  title: "GridPulse — 20-Second Launch Short"
+  description: "Demo 9:16 launch Short built with HyperFrames kinetic typography, voice-synced phrase timing, clip-path reveals, and carried cuts."
+  tags: "tutorial-studio, hyperframes, launch-video, shorts, kinetic-typography"
+
+scenes:
+  - id: "01_hook"
+    chapter_num: "01"
+    title: "Stop guessing where every vehicle sits"
+    subtitle: "Live telemetry without spreadsheet delays."
+    post_pause_sec: 0.25
+    narration: "Stop guessing where every vehicle sits right now."
+    visual:
+      type: kinetic_hook
+      theme: dark
+      headline: "Stop guessing | where every | vehicle sits"
+      mark: "vehicle sits"
+      mark_kind: highlight
+      kinetic_style: rise_line
+      transition_in: none
+      transition_out: carried_left
+      voice_sync: true
+
+  - id: "02_metric"
+    chapter_num: "02"
+    title: "Sub-second updates"
+    subtitle: "End-to-end GPS packet latency"
+    post_pause_sec: 0.25
+    narration: "Every ping lands on your map in under forty milliseconds."
+    visual:
+      type: stat_beat
+      theme: light
+      value: "<40"
+      unit: "ms"
+      count_from: 0
+      label: "End-to-end packet latency"
+      delta: "Live 24/7"
+      note: "Zero manual refreshes required."
+      transition_in: carried_left
+      transition_out: wipe_inset
+
+  - id: "03_spotlight"
+    chapter_num: "03"
+    title: "Instant route replay"
+    subtitle: "Tap any trip"
+    post_pause_sec: 0.30
+    narration: "Tap any vehicle to inspect the exact route, stops, and alerts in one view."
+    visual:
+      type: feature_spotlight
+      theme: dark
+      headline: "Every stop. One view."
+      subtitle: "Live Map"
+      image: "../docs/images/intro_preview.png"
+      zoom:
+        scale: 1.06
+        x: 0
+        y: 0
+        at: 0.7
+        duration: 1.4
+      callout:
+        text: "Route synced"
+        x: 32
+        y: 28
+        at: 1.1
+      transition_in: wipe_inset
+      transition_out: carried_up
+
+  - id: "04_lockup"
+    chapter_num: "04"
+    title: "Built for operations that never stop"
+    subtitle: "Real-Time Fleet & Energy Telemetry"
+    post_pause_sec: 0.60
+    narration: "See GridPulse live today."
+    visual:
+      type: brand_lockup
+      theme: dark
+      headline: "Built for operations that never stop"
+      cta_label: "Book a Demo"
+      url: "https://example.com"
+      transition_in: carried_up
+      transition_out: hard_cut

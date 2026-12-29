@@ -293,8 +293,13 @@ def _resolve_visual_paths(raw_visual: Any, sb_dir: Path) -> dict[str, Any]:
     if not isinstance(raw_visual, dict):
         return {}
     vis = dict(raw_visual)
-    if vis.get("image"):
-        vis["image"] = str(_resolve_storyboard_path(vis["image"], sb_dir, "Scene visual image"))
+    for key, label in (
+        ("image", "Scene visual image"),
+        ("background_image", "Scene background image"),
+        ("logo_image", "Brand lockup logo image"),
+    ):
+        if vis.get(key):
+            vis[key] = str(_resolve_storyboard_path(vis[key], sb_dir, label))
     if isinstance(vis.get("cards"), list):
         resolved_cards = []
         for card in vis["cards"]:
@@ -307,6 +312,20 @@ def _resolve_visual_paths(raw_visual: Any, sb_dir: Path) -> dict[str, Any]:
                 resolved_cards.append(card)
         vis["cards"] = resolved_cards
     return vis
+
+
+def _maybe_extract_word_ts(audio_path: Path | None, vis: dict[str, Any], cache_dir: Path) -> list[dict[str, Any]] | None:
+    """Extract cached Whisper word timestamps for kinetic voice-synced scenes."""
+    if audio_path is None or not vis:
+        return None
+    vtype = str(vis.get("type") or "").lower()
+    want_sync = bool(vis.get("voice_sync", vtype == "kinetic_hook"))
+    if not want_sync:
+        return None
+    from engine import extract_word_timestamps_whisper
+
+    words = extract_word_timestamps_whisper(audio_path, cache_dir=cache_dir)
+    return words or None
 
 
 def _capture_auth_state(
@@ -537,6 +556,7 @@ def _build_for_orientation(
                 if intro_cfg.get("composition")
                 else None
             )
+            intro_vis = _resolve_visual_paths(intro_cfg.get("visual"), sb_path.parent)
             hf_inputs.append(
                 HyperFramesSceneInput(
                     id="intro",
@@ -547,13 +567,14 @@ def _build_for_orientation(
                     audio_path=intro_audio,
                     audio_duration=intro_audio_dur,
                     audio_offset=0.30,
-                    visual=_resolve_visual_paths(intro_cfg.get("visual"), sb_path.parent),
+                    visual=intro_vis,
                     composition_src=intro_comp,
                     background_image=_resolve_card_image(intro_cfg, orientation, sb_path.parent),
                     eyebrow=intro_cfg.get("eyebrow", f"{brand.name} · Walkthrough"),
                     pills=list(intro_cfg.get("pills", [])),
                     footer=intro_cfg.get("footer"),
                     kind="intro",
+                    word_timestamps=_maybe_extract_word_ts(intro_audio, intro_vis, cache_dir),
                 )
             )
 
@@ -568,6 +589,7 @@ def _build_for_orientation(
                 scene_dur = max(probe_duration(cap_vid), sc.audio_duration + sc.spec.post_pause_sec)
             else:
                 scene_dur = max(1.0, sc.audio_duration + sc.spec.post_pause_sec)
+            sc_vis = _resolve_visual_paths(raw_sc.get("visual"), sb_path.parent)
             hf_inputs.append(
                 HyperFramesSceneInput(
                     id=sc.spec.id,
@@ -578,7 +600,7 @@ def _build_for_orientation(
                     audio_path=sc.audio_path,
                     audio_duration=sc.audio_duration,
                     audio_offset=0.0,
-                    visual=_resolve_visual_paths(raw_sc.get("visual"), sb_path.parent),
+                    visual=sc_vis,
                     composition_src=comp_src,
                     captured_video=cap_vid,
                     background_image=_resolve_card_image(raw_sc, orientation, sb_path.parent),
@@ -586,6 +608,7 @@ def _build_for_orientation(
                     pills=list(raw_sc.get("pills") or []),
                     footer=raw_sc.get("footer"),
                     kind="scene",
+                    word_timestamps=_maybe_extract_word_ts(sc.audio_path, sc_vis, cache_dir),
                 )
             )
 
@@ -595,6 +618,7 @@ def _build_for_orientation(
                 if outro_cfg.get("composition")
                 else None
             )
+            outro_vis = _resolve_visual_paths(outro_cfg.get("visual") or {"type": "cta"}, sb_path.parent)
             hf_inputs.append(
                 HyperFramesSceneInput(
                     id="outro",
@@ -605,13 +629,14 @@ def _build_for_orientation(
                     audio_path=outro_audio,
                     audio_duration=outro_audio_dur,
                     audio_offset=0.30,
-                    visual=_resolve_visual_paths(outro_cfg.get("visual") or {"type": "cta"}, sb_path.parent),
+                    visual=outro_vis,
                     composition_src=outro_comp,
                     background_image=_resolve_card_image(outro_cfg, orientation, sb_path.parent),
                     eyebrow=outro_cfg.get("eyebrow", "Get Started"),
                     pills=list(outro_cfg.get("pills", [])),
                     footer=outro_cfg.get("footer"),
                     kind="outro",
+                    word_timestamps=_maybe_extract_word_ts(outro_audio, outro_vis, cache_dir),
                 )
             )
 

@@ -19,6 +19,7 @@ Recording the screen first and fitting voiceover afterward leads to rushed click
 ## What's included
 
 - **Two renderers:** `playwright` for live web app walkthroughs (animated cursor, click ripples, element highlights, chapter badge, API error checks) and `hyperframes` for deterministic HTML/CSS/GSAP scenes via Chrome BeginFrame.
+- **Kinetic motion & launch templates:** voice-synced `kinetic_hook` (masked baseline word rises, spoken-group weight drops, `clip-path` highlight/underline sweeps aligned with `mlx-whisper` timestamps), `stat_beat` (numeric count-up), `feature_spotlight` (window reveal + zoom + callout), `brand_lockup`, and sharp GSAP transitions (`carried_left`/`right`/`up`, `iris`, `wipe_inset`, `hard_cut`).
 - **Local and fallback TTS:** offline `Kokoro-82M-bf16` and `Qwen3-TTS` via `mlx-audio` on Apple Silicon, plus free `edge-tts` for Indian English, Hindi, and non-MLX machines.
 - **Captions:** `.srt` export plus optional burned-in `pill` or word-level `karaoke` overlays aligned locally with `mlx-whisper`.
 - **Audio mastering:** vocal EQ, compression, two-pass `-14 LUFS` loudness normalization, and optional sidechain-ducked background music (`--bgm`).
@@ -60,9 +61,23 @@ Models download from Hugging Face on first run and are cached locally for offlin
 
 ## Usage
 
-Render the included sample storyboard:
+Render any of the included sample storyboards:
 
 ```bash
+# 9:16 vertical launch Short (kinetic_hook, stat_beat, feature_spotlight, brand_lockup)
+tutorial-studio build storyboards/launch_short_demo.yaml --renderer hyperframes
+
+# 16:9 launch film (weight_phrase + underline sweep + iris/carried/wipe + decimal count-up)
+tutorial-studio build storyboards/feature_launch_16x9.yaml --renderer hyperframes
+
+# 16:9 capabilities walkthrough with burned-in mlx-whisper karaoke captions
+tutorial-studio build storyboards/product_walkthrough_karaoke.yaml \
+  --renderer hyperframes \
+  --orientation horizontal \
+  --burn-captions \
+  --caption-style karaoke
+
+# Original upgrade showcase demo
 tutorial-studio build storyboards/upgrade_showcase.yaml \
   --renderer hyperframes \
   --orientation horizontal \
@@ -137,7 +152,7 @@ Thanks to the authors and maintainers of the open-source projects and models use
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), [mlx-community](https://huggingface.co/mlx-community) quantized weights (`Kokoro-82M-bf16`, `Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit`, `whisper-large-v3-turbo`), and [edge-tts](https://github.com/rany2/edge-tts)
 - [PyYAML](https://pyyaml.org/), [NumPy](https://numpy.org/), and [python-soundfile](https://github.com/bastibe/python-soundfile)
 
-Also influenced by programmatic video tools like [Remotion](https://www.remotion.dev/), [Revideo](https://re.video/), and [Motion Canvas](https://motioncanvas.io/).
+Also influenced by programmatic video tools like [Remotion](https://www.remotion.dev/), [Revideo](https://re.video/), [Motion Canvas](https://motioncanvas.io/), and MIT-licensed motion-design principles from [Cinetic](https://github.com/Leonxlnx/cinetic).
 
 ## License
 

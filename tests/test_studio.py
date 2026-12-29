@@ -170,6 +170,120 @@ class TutorialStudioTests(unittest.TestCase):
         for i in range(len(frames) - 1):
             self.assertLessEqual(frames[i]["end"], frames[i + 1]["start"])
 
+    def test_align_groups_to_words_whisper_and_fallback(self) -> None:
+        from hf_motion import align_groups_to_words
+
+        # Explicit '|' groups aligned to Whisper word timestamps
+        ts = [
+            {"word": "Stop", "start": 0.1, "end": 0.35},
+            {"word": "guessing", "start": 0.4, "end": 0.85},
+            {"word": "where", "start": 0.9, "end": 1.1},
+            {"word": "fleets", "start": 1.15, "end": 1.5},
+            {"word": "sit.", "start": 1.55, "end": 1.9},
+        ]
+        groups = align_groups_to_words(
+            "Stop guessing | where fleets | sit.",
+            audio_duration=2.4,
+            word_timestamps=ts,
+            mark_text="fleets",
+        )
+        self.assertEqual([g.text for g in groups], ["Stop guessing", "where fleets", "sit."])
+        self.assertAlmostEqual(groups[0].start, 0.10, places=2)
+        self.assertGreater(groups[1].start, groups[0].start)
+        self.assertTrue(groups[1].is_marked)
+        self.assertFalse(groups[0].is_marked)
+
+        # Fallback without Whisper timestamps stays monotonic and bounded
+        fb = align_groups_to_words("Real time telemetry", audio_duration=2.0, word_timestamps=None)
+        self.assertEqual(len(fb), 3)
+        for i in range(len(fb) - 1):
+            self.assertLess(fb[i].start, fb[i + 1].start)
+        self.assertLessEqual(fb[-1].start, 2.0)
+
+    def test_hf_transitions_validation_and_immediate_render_safety(self) -> None:
+        from hf_transitions import build_transition_tweens, normalize_transition, resolve_scene_transitions
+
+        with self.assertRaises(ValueError):
+            normalize_transition("spin_explode")
+
+        t_in, t_out = resolve_scene_transitions({}, kind="scene", is_launch_template=True)
+        self.assertEqual((t_in, t_out), ("carried_left", "carried_left"))
+
+        leg_in, leg_out = resolve_scene_transitions({}, kind="scene", is_launch_template=False)
+        self.assertEqual((leg_in, leg_out), ("none", "fade"))
+
+        tweens = build_transition_tweens("#sc_01-stage", 3.0, trans_in="iris", trans_out="wipe_inset")
+        self.assertEqual(len(tweens), 2)
+        self.assertIn("circle(0%", tweens[0])
+        self.assertIn("immediateRender: false", tweens[1])
+        for tw in tweens:
+            self.assertTrue(tw.startswith(".fromTo("))
+
+    def test_launch_templates_respect_hyperframes_invariants(self) -> None:
+        from hf_launch_templates import (
+            render_brand_lockup_template,
+            render_feature_spotlight_template,
+            render_kinetic_hook_template,
+            render_stat_beat_template,
+        )
+        from hyperframes_renderer import HyperFramesSceneInput
+
+        brand = BrandTheme(
+            name="GridPulse",
+            tagline="Telemetry",
+            logo_letter="G",
+            accent_color="#0284c7",
+            accent_dark="#0369a1",
+            website="https://example.com",
+        )
+        sc = HyperFramesSceneInput(
+            id="sc_01_test",
+            chapter_num="01",
+            title="Live Telemetry",
+            subtitle="Sub-second packets",
+            duration=3.2,
+            audio_path=None,
+            audio_duration=2.8,
+            visual={
+                "type": "kinetic_hook",
+                "headline": "Stop guessing | track live",
+                "mark": "track live",
+                "value": "<40",
+                "unit": "ms",
+                "label": "Latency",
+                "callout": {"text": "Synced", "x": 40, "y": 40},
+                "cta_label": "Book Demo",
+            },
+        )
+        outputs = [
+            render_kinetic_hook_template(
+                "sc_01_hook", brand=brand, width=1080, height=1920, duration=3.2,
+                scene=sc, trans_in="none", trans_out="carried_left",
+            ),
+            render_stat_beat_template(
+                "sc_02_stat", brand=brand, width=1080, height=1920, duration=3.0,
+                scene=sc, trans_in="carried_left", trans_out="wipe_inset",
+            ),
+            render_feature_spotlight_template(
+                "sc_03_spot", brand=brand, width=1080, height=1920, duration=3.5,
+                scene=sc, image_rel="assets/ui.png", trans_in="wipe_inset", trans_out="carried_up",
+            ),
+            render_brand_lockup_template(
+                "sc_04_lock", brand=brand, width=1080, height=1920, duration=2.8,
+                scene=sc, trans_in="carried_up", trans_out="hard_cut",
+            ),
+        ]
+        for comp_id, html in zip(("sc_01_hook", "sc_02_stat", "sc_03_spot", "sc_04_lock"), outputs):
+            self.assertIn("<template>", html)
+            self.assertIn(f'data-composition-id="{comp_id}"', html)
+            self.assertIn(f'window.__timelines["{comp_id}"]', html)
+            self.assertIn("gsap.timeline(", html)
+            self.assertNotIn("gsap.from(", html)
+            self.assertIn(".fromTo(", html)
+        # Ensure stat_beat counter target object uses 3-arg fromTo(target, from, to, pos)
+        self.assertIn("const sc_02_stat_cnt = ", outputs[1])
+        self.assertIn(".fromTo(sc_02_stat_cnt,", outputs[1])
+
 
 if __name__ == "__main__":
     unittest.main()

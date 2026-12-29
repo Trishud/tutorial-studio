@@ -37,9 +37,14 @@ Storyboard (YAML/JSON)
 - **`tutorial-studio ui`** starts a localhost-only `ThreadingHTTPServer` (`127.0.0.1:4190`) and launches Chrome in `--app=` standalone window mode. On macOS, you can optionally wrap it in `~/Applications/Tutorial Studio.app` for one-click startup from Spotlight/Finder.
 - Clean white-theme workbench supporting URL-driven state (`?tab=visual|yaml&sb=...`), segmented **Pill / Karaoke (`mlx-whisper`)** caption controls, **Auto QA** toggle, live URL storyboard drafting (`/api/draft`), Kokoro/Edge/Qwen3 voice audition (`/api/tts/preview`), background `cli.py build` execution with real-time SSE log streaming (`/api/jobs/<id>/events`), and HTTP `Range`-capable MP4 preview streaming (`/api/media`) confined to workspace/temp directories.
 
-## HyperFrames Integration (`hyperframes_renderer.py`)
+## HyperFrames Integration (`hyperframes_renderer.py` + modular `hf_*.py`)
+- **Modular Motion Layer (each ≤400 LOC, zero imaging deps):**
+  - `hf_motion.py` — bridges `extract_word_timestamps_whisper()` (with deterministic proportional fallback) to spoken groups (`|`) or words; renders masked baseline rises (`rise_line`), weight drops (`weight_phrase`), `clip-path` highlight/underline sweeps (`isolation: isolate`), contrast-aware surface tokens (`dark` | `light` | `accent`), and continuous idle drift.
+  - `hf_transitions.py` — `gsap.fromTo` scene joins (`carried_left`, `carried_right`, `carried_up`, `iris`, `wipe_inset`, `hard_cut`, `fade`) with `immediateRender: false` on exit tweens, plus shared `wrap_hf_template()`.
+  - `hf_launch_templates.py` — `kinetic_hook` and `stat_beat` (3-arg GSAP counter object tween + tabular numerals).
+  - `hf_showcase_templates.py` — `feature_spotlight` (window reveal, auto `contain` fit on vertical 9:16, zoom + callout) and `brand_lockup`.
 - **Three Scene Modes:**
-  1. **Motion-Graphics / Asset Scenes (`visual`):** Declarative `hero_kpi`, `ui_focus`, `split_cards`, `cta`, or `card` templates compiled to GSAP `fromTo` timelines (zero Playwright overhead when no live `steps` exist).
+  1. **Motion-Graphics / Asset Scenes (`visual`):** Declarative launch templates (`kinetic_hook`, `stat_beat`, `feature_spotlight`, `brand_lockup`) and classic templates (`hero_kpi`, `ui_focus`, `split_cards`, `cta`, `card`) compiled to GSAP `fromTo` timelines (zero Playwright overhead when no live `steps` exist).
   2. **Custom Compositions (`composition`):** Point any `intro`, `outro`, or scene at a hand-crafted HyperFrames `<template>` `.html` file; `tutorial-studio` binds `data-start`/`data-duration` from TTS, masters audio, and writes `.srt` + chapters.
   3. **Hybrid Live Browser Capture (`steps`):** Playwright executes `auth` + `steps` + `fail_on_api_error`, slices per-scene MP4 segments (`slice_playwright_recording`), and embeds them inside `browser_frame` compositions with animated GSAP chapter badges and progress bars.
 - **Offline & Zero-Prompt Execution:** Resolves cached `hyperframes` binaries (`HYPERFRAMES_BIN`, `PATH`, `~/.npm/_npx/*/node_modules/.bin/hyperframes`, or `npx --yes`), sets `HYPERFRAMES_NO_TELEMETRY=1`, and copies vendored `gsap.min.js` into the compiled project.

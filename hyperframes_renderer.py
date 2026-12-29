@@ -22,6 +22,14 @@ from pathlib import Path
 from typing import Any
 
 from engine import BrandTheme, RecordedScene, _validate_css_color, get_h264_encoder_args, probe_duration, run_cmd
+from hf_launch_templates import (
+    LAUNCH_VISUAL_TYPES,
+    render_brand_lockup_template,
+    render_feature_spotlight_template,
+    render_kinetic_hook_template,
+    render_stat_beat_template,
+)
+from hf_transitions import build_transition_tweens, resolve_scene_transitions
 
 PINNED_HYPERFRAMES_VERSION = "0.10.45"
 GSAP_CDN_FALLBACK = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
@@ -47,6 +55,7 @@ class HyperFramesSceneInput:
     pills: list[str] = field(default_factory=list)
     footer: str | None = None
     kind: str = "scene"  # "intro" | "scene" | "outro"
+    word_timestamps: list[dict[str, Any]] | None = None
 
 
 @dataclass
@@ -1014,7 +1023,76 @@ def compile_and_render_hyperframes(
         else:
             vis = item.visual or {}
             vtype = str(vis.get("type", "card")).lower()
-            if vtype == "hero_kpi":
+            is_launch = vtype in LAUNCH_VISUAL_TYPES
+            trans_in, trans_out = resolve_scene_transitions(
+                vis,
+                kind=item.kind,
+                is_launch_template=is_launch,
+                global_default=hf_cfg.get("transition"),
+            )
+            if vtype == "kinetic_hook":
+                bg_rel = None
+                raw_bg = vis.get("background_image") or item.background_image
+                if raw_bg:
+                    p = Path(str(raw_bg))
+                    bg_rel = _copy_asset(p, assets_dir, f"{comp_id}_bg{p.suffix}")
+                comp_html = render_kinetic_hook_template(
+                    comp_id,
+                    brand=brand,
+                    width=width,
+                    height=height,
+                    duration=dur_sec,
+                    scene=item,
+                    trans_in=trans_in,
+                    trans_out=trans_out,
+                    background_image_rel=bg_rel,
+                )
+            elif vtype == "stat_beat":
+                comp_html = render_stat_beat_template(
+                    comp_id,
+                    brand=brand,
+                    width=width,
+                    height=height,
+                    duration=dur_sec,
+                    scene=item,
+                    trans_in=trans_in,
+                    trans_out=trans_out,
+                )
+            elif vtype == "feature_spotlight":
+                raw_img = vis.get("image") or item.background_image
+                if not raw_img:
+                    raise ValueError(f"Scene {item.id!r} with visual.type='feature_spotlight' requires 'image'")
+                img_path = Path(str(raw_img))
+                img_rel = _copy_asset(img_path, assets_dir, f"{comp_id}_{img_path.name}")
+                comp_html = render_feature_spotlight_template(
+                    comp_id,
+                    brand=brand,
+                    width=width,
+                    height=height,
+                    duration=dur_sec,
+                    scene=item,
+                    image_rel=img_rel,
+                    trans_in=trans_in,
+                    trans_out=trans_out,
+                )
+            elif vtype == "brand_lockup":
+                logo_rel = None
+                raw_logo = vis.get("logo_image") or item.background_image
+                if raw_logo:
+                    p = Path(str(raw_logo))
+                    logo_rel = _copy_asset(p, assets_dir, f"{comp_id}_logo{p.suffix}")
+                comp_html = render_brand_lockup_template(
+                    comp_id,
+                    brand=brand,
+                    width=width,
+                    height=height,
+                    duration=dur_sec,
+                    scene=item,
+                    trans_in=trans_in,
+                    trans_out=trans_out,
+                    logo_image_rel=logo_rel,
+                )
+            elif vtype == "hero_kpi":
                 comp_html = _render_hero_kpi_template(
                     comp_id, brand=brand, width=width, height=height, duration=dur_sec, scene=item
                 )
@@ -1076,6 +1154,29 @@ def compile_and_render_hyperframes(
                     footer=item.footer,
                     background_image_rel=bg_rel,
                 )
+
+            if not is_launch and (vis.get("transition_in") or vis.get("transition_out")):
+                if vis.get("transition_out"):
+                    comp_html = re.sub(
+                        r'\s*\.fromTo\("#root",\s*\{\s*opacity:\s*1\s*\},\s*\{\s*opacity:\s*0[^}]*\},\s*[\d.]+\)',
+                        "",
+                        comp_html,
+                    )
+                extra_tw = build_transition_tweens(
+                    "#root",
+                    dur_sec,
+                    trans_in=str(vis.get("transition_in") or "none"),
+                    trans_out=str(vis.get("transition_out") or "none"),
+                    width=width,
+                    height=height,
+                )
+                if extra_tw:
+                    joined_extra = "\n      ".join(extra_tw)
+                    comp_html = comp_html.replace(
+                        'window.__timelines = window.__timelines || {};',
+                        f'tl{joined_extra};\n    window.__timelines = window.__timelines || {{}};',
+                        1,
+                    )
 
         (comp_dir / f"{comp_id}.html").write_text(comp_html, encoding="utf-8")
 

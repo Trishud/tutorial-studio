@@ -1,0 +1,95 @@
+slug: feature_launch_16x9
+renderer: hyperframes
+orientation: horizontal
+fps: 30
+
+brand:
+  name: "VoltDesk"
+  tagline: "Automated Ops & Release Telemetry"
+  logo_letter: "V"
+  accent_color: "#0f766e"
+  accent_dark: "#115e59"
+  website: "https://example.com"
+
+audio:
+  provider: kokoro
+  voice: am_michael
+  speed: 1.05
+
+youtube:
+  title: "VoltDesk — 16:9 Product Launch Film Demo"
+  description: "Horizontal 1080p launch film showcasing weight_phrase kinetic typography, underline mark sweeps, iris/carried/wipe transitions, decimal count-up stats, split_cards, and bold accent brand lockup."
+  tags: "tutorial-studio, hyperframes, launch-film, motion-design, kinetic-typography"
+
+scenes:
+  - id: "01_hook"
+    chapter_num: "01"
+    title: "Release checks without manual chasing"
+    subtitle: "Voice-synced phrasing, sharp cuts, zero template fluff."
+    post_pause_sec: 0.25
+    narration: "Ship faster without chasing manual checklists across five tools."
+    visual:
+      type: kinetic_hook
+      theme: light
+      kinetic_style: weight_phrase
+      headline: "Ship faster | without chasing | manual checklists"
+      mark: "manual checklists"
+      mark_kind: underline
+      line_exit: mask_up
+      transition_in: iris
+      transition_out: carried_left
+      voice_sync: true
+
+  - id: "02_uptime"
+    chapter_num: "02"
+    title: "Reliable automation"
+    subtitle: "Verified pass rate across releases"
+    post_pause_sec: 0.25
+    narration: "Teams keep ninety nine point nine percent of checks green before deploy."
+    visual:
+      type: stat_beat
+      theme: dark
+      value: "99.9"
+      unit: "%"
+      count_from: 92.0
+      label: "Automated checks passing before release"
+      delta: "+14% vs last quarter"
+      note: "Measured across scheduled and pre-merge gates."
+      transition_in: carried_left
+      transition_out: wipe_inset
+
+  - id: "03_compare"
+    chapter_num: "03"
+    title: "One Studio, Both Formats"
+    subtitle: "Motion decks and live walkthroughs side by side"
+    post_pause_sec: 0.30
+    narration: "Combine declarative motion decks with real UI captures in a single storyboard."
+    visual:
+      type: split_cards
+      kicker: "Dual Pipeline"
+      headline: "From Storyboard to Final Master"
+      tags: ["1080p", "9:16 Shorts", "-14 LUFS"]
+      cards:
+        - title: "Title & Intro Cards"
+          badge: "Branded"
+          image: "../docs/images/intro_preview.png"
+        - title: "KPI & Data Scenes"
+          badge: "GSAP"
+          image: "../docs/images/karaoke_preview.png"
+      transition_in: wipe_inset
+      transition_out: carried_right
+
+  - id: "04_lockup"
+    chapter_num: "04"
+    title: "Built to ship every day"
+    subtitle: "Automated Ops & Release Telemetry"
+    post_pause_sec: 0.65
+    narration: "Try VoltDesk on your next release."
+    visual:
+      type: brand_lockup
+      theme: accent
+      headline: "Built to ship every day"
+      cta_label: "Start Free"
+      url: "https://example.com"
+      transition_in: carried_right
+      transition_out: hard_cut

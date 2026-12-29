@@ -116,8 +116,17 @@ outro:
 
 When using `--renderer hyperframes` (or `renderer: hyperframes`), each scene (and `intro`/`outro`) can optionally define:
 - `composition: "compositions/hook.html"` — mount a custom HyperFrames `<template>` HTML composition directly.
-- `visual:` — compile a built-in GSAP motion-graphics template (`type`: `card`, `hero_kpi`, `ui_focus`, `split_cards`, `cta`).
+- `visual:` — compile a built-in GSAP motion-graphics template:
+  - **Classic walkthrough:** `card`, `hero_kpi`, `ui_focus`, `split_cards`, `cta`
+  - **Launch-film & Shorts:**
+    - `kinetic_hook` — voice-synced masked baseline word rises (`rise_line`) or spoken-group drops (`weight_phrase`) with `|` group breaks, `accent_text`, `mark` / `mark_kind` (`highlight` | `underline`), `voice_sync: true`, optional `background_image`, and `line_exit: mask_up`.
+    - `stat_beat` — single focal metric (`value`, `unit`, `count_from`, `label`, `delta`, `note`) with crisp numeric count-up and accent progress bar.
+    - `feature_spotlight` — `clip-path` window reveal around `image` (`fit`: `contain` default on vertical, `cover` on horizontal), camera `zoom`, and optional `callout` badge.
+    - `brand_lockup` — flat architectural closing lockup with monogram or `logo_image`, wordmark, headline, `cta_label`, and `url`.
+  - **Shared launch visual options:** `theme` (`dark` | `light` | `accent`), `transition_in` / `transition_out` (`none`, `hard_cut`, `fade`, `carried_left`, `carried_right`, `carried_up`, `iris`, `wipe_inset`), and top-level `hyperframes.transition` default.
 - `steps:` — run Playwright live browser capture (`goto`, `click`, `type`, `fill`, `select`, `highlight`, `scroll`), sliced into per-scene clips and composited inside a `browser_frame` template.
+
+See `storyboards/launch_short_demo.yaml` for a complete 9:16 launch Short example combining all four launch templates.
 
 ## `scenes` & Declarative `steps`
 

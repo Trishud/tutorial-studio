@@ -1,0 +1,129 @@
+slug: product_walkthrough_karaoke
+renderer: hyperframes
+orientation: horizontal
+fps: 30
+burn_captions: true
+
+brand:
+  name: "Tutorial Studio"
+  tagline: "Local AI Video Engine"
+  logo_letter: "T"
+  accent_color: "#2563eb"
+  accent_dark: "#1d4ed8"
+  website: "https://tutorialstudio.trishud.com"
+
+audio:
+  provider: kokoro
+  voice: af_heart
+  speed: 1.06
+
+youtube:
+  title: "Tutorial Studio — Full Capabilities Showcase (Karaoke Captions)"
+  description: "Demonstrates classic hero_kpi, ui_focus, new feature_spotlight, kinetic_hook, and cta scenes with explicit transition overrides and mlx-whisper word-level karaoke captions."
+  tags: "tutorial-studio, mlx-whisper, karaoke, hyperframes, videotoolbox"
+
+intro:
+  eyebrow: "Capabilities Showcase"
+  title: "One Storyboard, Every Video Style"
+  subtitle: "Kinetic hooks, stat beats, UI spotlights, and synced karaoke captions."
+  pills: ["Kokoro MLX", "mlx-whisper", "-14 LUFS"]
+  narration: "Welcome to Tutorial Studio. Here is how one YAML storyboard renders motion graphics, UI spotlights, and synced karaoke captions."
+
+scenes:
+  - id: "01_hook"
+    chapter_num: "01"
+    title: "Voice-Synced Kinetic Hooks"
+    subtitle: "Word-level alignment powered locally by mlx-whisper"
+    post_pause_sec: 0.25
+    narration: "Every headline locks directly onto your spoken voiceover timing."
+    visual:
+      type: kinetic_hook
+      theme: dark
+      headline: "Every headline | locks to your | spoken voice"
+      mark: "spoken voice"
+      mark_kind: highlight
+      kinetic_style: rise_line
+      transition_in: wipe_inset
+      transition_out: carried_left
+      voice_sync: true
+
+  - id: "02_kpis"
+    chapter_num: "02"
+    title: "Local Pipeline Highlights"
+    subtitle: "Zero paid APIs, fast Apple Silicon rendering"
+    post_pause_sec: 0.30
+    narration: "Kokoro runs locally offline, VideoToolbox accelerates encoding, and FFmpeg normalizes every export to minus fourteen LUFS."
+    visual:
+      type: hero_kpi
+      headline: "Local Speed, Broadcast Sound"
+      accent_text: "Broadcast Sound"
+      subtitle: "Everything runs directly on your machine."
+      kpis:
+        - value: "HW H.264"
+          label: "VideoToolbox"
+        - value: "Word Sync"
+          label: "mlx-whisper"
+        - value: "-14 LUFS"
+          label: "2-Pass Audio"
+      transition_in: carried_left
+      transition_out: carried_up
+
+  - id: "03_ui_spotlight"
+    chapter_num: "03"
+    title: "Spotlight Any Screenshot"
+    subtitle: "Window Reveal + Zoom"
+    post_pause_sec: 0.30
+    narration: "Frame real screenshots inside an animated spotlight with smooth zooms and callout badges."
+    visual:
+      type: feature_spotlight
+      theme: light
+      headline: "Clean, Uncropped UI Focus"
+      subtitle: "1080p Workbench"
+      image: "../docs/images/studio_ui.png"
+      fit: contain
+      zoom:
+        scale: 1.08
+        x: -24
+        y: -12
+        at: 0.8
+        duration: 1.5
+      callout:
+        text: "Auto-draft from URL"
+        x: 44
+        y: 44
+        at: 1.1
+      transition_in: carried_up
+      transition_out: wipe_inset
+
+  - id: "04_focus"
+    chapter_num: "04"
+    title: "Classic UI Focus & Cursor"
+    subtitle: "Animated Cursor Overlay"
+    post_pause_sec: 0.30
+    narration: "Or use the classic UI focus template with animated cursor clicks and smooth panning."
+    visual:
+      type: ui_focus
+      kicker: "UI Walkthrough"
+      headline: "Guided Cursor Clicks"
+      pill: "No Manual Keyframes"
+      image: "../docs/images/studio_ui.png"
+      zoom:
+        scale: 1.14
+        x: -60
+        y: -20
+        at: 0.7
+        duration: 1.4
+      cursor_target:
+        x: 980
+        y: 260
+        at: 1.2
+        click_at: 2.0
+      transition_in: wipe_inset
+      transition_out: carried_left
+
+outro:
+  eyebrow: "Open Source · MIT"
+  title: "Render Your Next Video Today"
+  subtitle: "tutorial-studio build storyboard.yaml --renderer hyperframes"
+  pills: ["16:9", "9:16 Shorts", "MIT"]
+  narration: "Run one command to generate your video, subtitles, chapters, and thumbnail."

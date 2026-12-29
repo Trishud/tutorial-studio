@@ -25,4 +25,4 @@ mlx = [
 tutorial-studio = "cli:main"
 
 [tool.setuptools]
-py-modules = ["cli", "engine", "hyperframes_renderer", "studio_server"]
+py-modules = ["cli", "engine", "hf_launch_templates", "hf_motion", "hf_showcase_templates", "hf_transitions", "hyperframes_renderer", "studio_server"]
