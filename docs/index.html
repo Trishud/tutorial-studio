@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tutorial Studio — Storyboards to 1080p Tutorials</title>
-  <meta name="description" content="Turn declarative YAML/JSON storyboards into synced 1080p tutorials with local Apple Silicon TTS, word-level karaoke captions, Playwright, HyperFrames, and FFmpeg mastering." />
+  <meta name="description" content="Turn declarative YAML/JSON storyboards into synced 1080p tutorials and 9:16 launch Shorts with local Apple Silicon TTS, kinetic typography, word-level karaoke captions, Playwright, HyperFrames, and FFmpeg mastering." />
   <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
   <style>
     :root {
@@ -232,6 +232,61 @@
       color: var(--muted);
     }
 
+    /* Vertical Short Spotlight */
+    .short-showcase {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .short-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1120;
+    }
+    .short-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .short-body {
+      min-width: 0;
+    }
+    .short-body h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .short-body p {
+      margin: 0 0 14px;
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
     /* Code */
     pre {
       margin: 0;
@@ -305,6 +360,8 @@
     @media (max-width: 820px) {
       .grid { grid-template-columns: 1fr; }
       .preview-grid { grid-template-columns: 1fr; }
+      .short-showcase { grid-template-columns: 1fr; }
+      .short-frame { max-width: 280px; margin: 0 auto; }
       .nav-links { display: none; }
       .hero { padding-top: 44px; }
     }
@@ -319,8 +376,8 @@
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
         <a href="#install">Install</a>
-        <a href="#hardware">Hardware</a>
         <a href="#credits">Credits</a>
         <a href="https://github.com/Trishud/tutorial-studio">GitHub</a>
       </nav>
@@ -330,11 +387,11 @@
   <main class="container">
     <div class="hero">
       <span class="eyebrow">v0.2.0 · Open Source · MIT</span>
-      <h1>Turn YAML storyboards into synced 1080p tutorials.</h1>
+      <h1>Turn YAML storyboards into synced 1080p tutorials &amp; launch Shorts.</h1>
       <p class="lead">
-        Audio-first video generation with local Apple Silicon TTS, word-level karaoke captions,
-        live Playwright recording, HyperFrames motion graphics, and FFmpeg mastering.
-        No paid API keys required.
+        Audio-first video generation with local Apple Silicon TTS, voice-synced kinetic typography,
+        word-level karaoke captions, live Playwright recording, HyperFrames GSAP templates,
+        and FFmpeg mastering. No paid API keys required.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/Trishud/tutorial-studio/releases/download/v0.2.0/Tutorial-Studio-0.2.0-arm64.dmg">
@@ -387,19 +444,48 @@
       </div>
     </section>
 
-    <section>
+    <section id="showcase">
       <h2>Rendered output</h2>
       <p class="section-lead">
-        Sample 1080p frames produced from <code>storyboards/upgrade_showcase.yaml</code> using Kokoro-82M, HyperFrames, and <code>mlx-whisper</code> karaoke alignment.
+        Real frames rendered from the included storyboards using Kokoro-82M, HyperFrames kinetic templates, sharp GSAP transitions, and <code>mlx-whisper</code> word-level alignment — mastered to <code>-14 LUFS</code>.
       </p>
       <div class="preview-grid">
         <div class="preview-card">
-          <img src="images/intro_preview.png" alt="Rendered title card with karaoke caption highlight" />
-          <div class="preview-cap">Title card with active word highlight</div>
+          <img src="images/kinetic_hook_preview.png" alt="HyperFrames kinetic_hook light-theme slide with underline sweep" loading="lazy" />
+          <div class="preview-cap"><code>kinetic_hook</code> — <code>weight_phrase</code> + underline sweep (1920×1080)</div>
         </div>
         <div class="preview-card">
-          <img src="images/karaoke_preview.png" alt="Rendered HyperFrames hero KPI slide with karaoke caption highlight" />
-          <div class="preview-cap">HyperFrames <code>hero_kpi</code> scene at 1920×1080</div>
+          <img src="images/stat_beat_preview.png" alt="HyperFrames stat_beat dark-theme decimal count-up slide" loading="lazy" />
+          <div class="preview-cap"><code>stat_beat</code> — <code>99.9%</code> decimal count-up &amp; delta pill (1920×1080)</div>
+        </div>
+        <div class="preview-card">
+          <img src="images/spotlight_karaoke_preview.png" alt="HyperFrames feature_spotlight slide with callout badge and karaoke highlight" loading="lazy" />
+          <div class="preview-cap"><code>feature_spotlight</code> + active <code>mlx-whisper</code> karaoke caption</div>
+        </div>
+        <div class="preview-card">
+          <img src="images/karaoke_preview.png" alt="Rendered HyperFrames hero KPI slide with karaoke caption highlight" loading="lazy" />
+          <div class="preview-cap"><code>hero_kpi</code> — classic walkthrough template at 1920×1080</div>
+        </div>
+      </div>
+
+      <div class="short-showcase">
+        <div class="short-frame">
+          <img src="images/short_hook_preview.png" alt="9:16 vertical launch Short frame rendered with kinetic_hook" loading="lazy" />
+        </div>
+        <div class="short-body">
+          <h3>Launch-ready 9:16 Shorts &amp; sharp cuts</h3>
+          <p>
+            Every launch template adapts automatically between <code>1920×1080</code> horizontal and <code>1080×1920</code> vertical with safe-zone padding and uncropped UI framing. Combine spoken-group breaks (<code>|</code>), highlight/underline sweeps, and pure-transform transitions without generic fade-outs.
+          </p>
+          <div class="pill-row">
+            <span class="tag-pill">carried_left</span>
+            <span class="tag-pill">carried_up</span>
+            <span class="tag-pill">wipe_inset</span>
+            <span class="tag-pill">iris</span>
+            <span class="tag-pill">hard_cut</span>
+          </div>
+          <pre><code># Render the 9:16 launch Short demo
+tutorial-studio build storyboards/launch_short_demo.yaml --renderer hyperframes</code></pre>
         </div>
       </div>
     </section>
@@ -418,8 +504,10 @@ playwright install chromium
 pip install -e '.[mlx]'
 pip install mlx-whisper
 
-# Render the included sample storyboard
-tutorial-studio build storyboards/upgrade_showcase.yaml \
+# Render included sample storyboards
+tutorial-studio build storyboards/launch_short_demo.yaml --renderer hyperframes
+tutorial-studio build storyboards/feature_launch_16x9.yaml --renderer hyperframes
+tutorial-studio build storyboards/product_walkthrough_karaoke.yaml \
   --renderer hyperframes \
   --orientation horizontal \
   --burn-captions \
