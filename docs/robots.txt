@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & citation crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://tutorialstudio.trishud.com/sitemap.xml
+# LLMs overview: https://tutorialstudio.trishud.com/llms.txt
+# LLMs full reference: https://tutorialstudio.trishud.com/llms-full.txt

@@ -1,5 +1,10 @@
 # Tutorial Studio Worklog
 
+## 2026-12-31 — SEO, AI-Agent Readiness & Custom 404 for `tutorialstudio.trishud.com`
+- **Static SEO & AI Discovery (`docs/`):** Added `robots.txt` (allowing AI search/citation crawlers), `sitemap.xml`, `llms.txt`, `llms-full.txt`, branded `1200×630` `og.png`, and custom `404.html` (`noindex, nofollow`).
+- **Head Metadata (`docs/index.html`):** Tightened meta description (`153 ch`), added canonical URL, `rel="alternate"` `llms.txt`, OpenGraph/Twitter `summary_large_image` tags, and `SoftwareApplication` JSON-LD attributed to Trishud Enterprises (`admin@trishud.com`).
+- **Verification:** Pushed to `Trishud/tutorial-studio` (GitHub Pages from `docs/`) and verified live HTTP responses on `tutorialstudio.trishud.com`.
+
 ## 2026-12-29 (Part 2) — Modular HyperFrames Kinetic Motion & Launch-Film Templates
 - **Selectively adapted MIT-licensed motion-design patterns from `Leonxlnx/cinetic` (v3.1) into pure HTML/CSS/GSAP modules (no `cinetic` install, no `skia-python`/`opencv` deps, all ≤400 LOC):**
   - `hf_motion.py` (`393` LOC): Whisper-backed spoken-group/word timing alignment (`align_groups_to_words()` with proportional fallback), masked baseline word rises (`rise_line`), spoken-group drops (`weight_phrase`), `clip-path` highlight/underline sweeps with stacking-context isolation (`isolation: isolate`), high-contrast flat surface tokens, and subtle continuous idle drift.

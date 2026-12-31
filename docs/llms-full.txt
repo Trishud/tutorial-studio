@@ -1,0 +1,37 @@
+# Tutorial Studio — Full Technical Reference
+
+> Declarative YAML/JSON storyboards to synced 1080p tutorials and 9:16 launch Shorts. No paid API keys required. MIT licensed by Trishud Enterprises (https://trishud.com).
+
+## Requirements
+- Python 3.11+ and `ffmpeg`/`ffprobe` on `PATH`
+- Node.js 22.19+ (only for `--renderer hyperframes`)
+- Recommended: Apple Silicon Mac (M1–M5, 16 GB+ RAM for offline MLX TTS and `mlx-whisper`)
+
+## Install
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+playwright install chromium
+# Optional Apple Silicon MLX stack:
+pip install -e '.[mlx]' && pip install mlx-whisper
+```
+
+## Common CLI Commands
+- `tutorial-studio init walkthrough.yaml` — Create starter storyboard
+- `tutorial-studio draft https://app.example.com -o walkthrough.yaml` — Auto-draft from live URL
+- `tutorial-studio build storyboards/launch_short_demo.yaml --renderer hyperframes` — Render 9:16 launch Short
+- `tutorial-studio build storyboards/product_walkthrough_karaoke.yaml --renderer hyperframes --orientation horizontal --burn-captions --caption-style karaoke`
+- `tutorial-studio ui` — Start local workbench on `http://127.0.0.1:4190`
+
+## Motion & Launch Templates
+- `kinetic_hook` (masked baseline word rises, spoken-group weight drops, clip-path highlight/underline sweeps)
+- `stat_beat` (numeric count-up)
+- `feature_spotlight` (window reveal + zoom + callout)
+- `brand_lockup`
+- GSAP transitions: `carried_left`, `carried_right`, `carried_up`, `iris`, `wipe_inset`, `hard_cut`
+
+## License & Publisher
+- License: MIT
+- Repository: https://github.com/Trishud/tutorial-studio
+- Publisher: Trishud Enterprises (https://trishud.com) — Indu Mahto (`admin@trishud.com`)

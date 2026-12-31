@@ -1,0 +1,16 @@
+# Tutorial Studio
+
+> Open-source (MIT) audio-first video pipeline by Trishud Enterprises. Turn declarative YAML/JSON storyboards into synced 1080p tutorials and 9:16 launch Shorts using local Apple Silicon TTS (Kokoro-82M, Qwen3-TTS) or free Edge TTS, word-level mlx-whisper karaoke captions, Playwright or HyperFrames rendering, and two-pass -14 LUFS FFmpeg mastering.
+
+## Key Links
+- Documentation Site: https://tutorialstudio.trishud.com/
+- Full Technical Reference: https://tutorialstudio.trishud.com/llms-full.txt
+- Sitemap: https://tutorialstudio.trishud.com/sitemap.xml
+- GitHub Repository (MIT): https://github.com/Trishud/tutorial-studio
+- Publisher: Trishud Enterprises (https://trishud.com) — Indu Mahto (admin@trishud.com)
+
+## Core Capabilities
+- **Two Renderers**: `playwright` (live web walkthroughs with animated cursor/ripples) and `hyperframes` (deterministic HTML/CSS/GSAP motion graphics via Chrome BeginFrame).
+- **Audio-First Sync**: Narration is synthesized and measured with `ffprobe` before rendering so clicks, transitions, and kinetic typography hit exact spoken beats.
+- **TTS & Captions**: Offline `Kokoro-82M-bf16` & `Qwen3-TTS` (Apple Silicon MLX), free `edge-tts` fallback, `.srt` export, and burned-in `pill` or word-level `karaoke` captions via `mlx-whisper`.
+- **Mastering & Local UI**: Two-pass `-14 LUFS` audio mastering, `h264_videotoolbox` encoding, black/freeze QA checks, and `tutorial-studio ui` web workbench on `127.0.0.1:4190`.
