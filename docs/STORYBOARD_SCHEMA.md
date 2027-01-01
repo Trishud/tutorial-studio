@@ -118,6 +118,9 @@ When using `--renderer hyperframes` (or `renderer: hyperframes`), each scene (an
 - `composition: "compositions/hook.html"` — mount a custom HyperFrames `<template>` HTML composition directly.
 - `visual:` — compile a built-in GSAP motion-graphics template:
   - **Classic walkthrough:** `card`, `hero_kpi`, `ui_focus`, `split_cards`, `cta`
+  - **Creative & cartoon explainers:**
+    - `whiteboard` — offline hand-drawn sketchy SVG flowchart/diagram (`kicker`, `headline`, `subtitle`, `nodes: [{ label, detail, color }]`, `paper_color`) animated with GSAP `strokeDashoffset`.
+    - `cartoon_scene` — flat-vector 2D SVG cartoon (`setting`: `park` | `studio` | `office` | `night`, `speaker`, `bubble`, `character: { name, side, pose, shirt_color, skin_color, hair_color }`, optional `partner`) with blinking, poses (`wave`, `jump`, `talk`, `celebrate`), and deterministic lip-sync mouth switching (optional `rhubarb` CLI, `mlx-whisper` word timestamps, or RMS envelope).
   - **Launch-film & Shorts:**
     - `kinetic_hook` — voice-synced masked baseline word rises (`rise_line`) or spoken-group drops (`weight_phrase`) with `|` group breaks, `accent_text`, `mark` / `mark_kind` (`highlight` | `underline`), `voice_sync: true`, optional `background_image`, and `line_exit: mask_up`.
     - `stat_beat` — single focal metric (`value`, `unit`, `count_from`, `label`, `delta`, `note`) with crisp numeric count-up and accent progress bar.

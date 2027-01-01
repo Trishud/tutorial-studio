@@ -1,0 +1,120 @@
+# Demo: 2D Cartoon Animation + Hand-Drawn Whiteboard + Multi-Character Voices + Procedural SFX
+# Render: tutorial-studio build storyboards/cartoon_sfx_demo.yaml --renderer hyperframes --hf-quality looks
+slug: cartoon_sfx_demo
+renderer: hyperframes
+orientation: horizontal
+output_dir: ./tutorial_output/cartoon_sfx_demo
+fps: 30
+
+hyperframes:
+  quality: looks
+  transition: fade
+
+brand:
+  name: "Tutorial Studio"
+  tagline: "Cartoon, Whiteboard & SFX Demo"
+  logo_letter: "T"
+  accent_color: "#2563eb"
+  accent_dark: "#1d4ed8"
+  website: "https://tutorialstudio.trishud.com"
+
+audio:
+  provider: kokoro
+  voice: af_heart
+  speed: 1.0
+
+youtube:
+  title: "Cartoon Animation & Whiteboard Explainers with Tutorial Studio"
+  description: "Two-character SVG cartoon with lip-sync, hand-drawn whiteboard diagram, and procedural sound effects — 100% local."
+  tags: "Tutorial Studio, Cartoon Animation, Whiteboard Explainer, Lip Sync, Kokoro TTS"
+
+scenes:
+  - id: "01_maya_hello"
+    chapter_num: "01"
+    title: "Meet Maya"
+    subtitle: "Opening Scene"
+    voice: af_heart
+    post_pause_sec: 0.45
+    narration: "Hey there! Welcome to Tutorial Studio. Now you can create animated cartoons with real voices and sound effects, right from one simple YAML file!"
+    sfx:
+      - { name: whoosh, at: 0.0, volume: 0.45 }
+      - { name: pop, at: 0.18, volume: 0.65 }
+      - { name: sparkle, at: 3.6, volume: 0.40 }
+    visual:
+      type: cartoon_scene
+      setting: park
+      speaker: "Maya"
+      bubble: "Real voices, lip-sync & cartoon SFX — all from one YAML file!"
+      transition_in: fade
+      transition_out: carried_left
+      character:
+        name: "Maya"
+        side: left
+        pose: wave
+        shirt_color: "#2563eb"
+        skin_color: "#fde2c4"
+        hair_color: "#1e293b"
+      partner:
+        shirt_color: "#f59e0b"
+        skin_color: "#f1c27d"
+        hair_color: "#451a03"
+
+  - id: "02_whiteboard_flow"
+    chapter_num: "02"
+    title: "How It Works"
+    subtitle: "Three steps, zero paid API keys."
+    voice: am_michael
+    post_pause_sec: 0.50
+    narration: "Here is how the pipeline works. Step one, write your script and choose character voices. Step two, mix procedural sound effects and lip-sync cues. Step three, render crisp ten-eighty-p video locally!"
+    sfx:
+      - { name: swoosh, at: 0.0, volume: 0.42 }
+      - { name: click, at: 0.55, volume: 0.55 }
+      - { name: click, at: 1.50, volume: 0.55 }
+      - { name: ding, at: 2.55, volume: 0.55 }
+    visual:
+      type: whiteboard
+      kicker: "Local Pipeline"
+      headline: "From YAML to Cartoon"
+      subtitle: "100% offline • No external APIs • -14 LUFS audio"
+      transition_in: carried_left
+      transition_out: iris
+      nodes:
+        - label: "1. Script"
+          detail: "YAML scenes & character voices"
+          color: "#dbeafe"
+        - label: "2. Audio + Sync"
+          detail: "Kokoro TTS, SFX & mouth cues"
+          color: "#fef3c7"
+        - label: "3. Animate"
+          detail: "SVG cartoons & whiteboard"
+          color: "#dcfce7"
+
+  - id: "03_sam_celebrate"
+    chapter_num: "03"
+    title: "Time to Animate"
+    subtitle: "Ready to ship"
+    voice: am_michael
+    post_pause_sec: 0.60
+    narration: "And boom! Two different voices, bouncy cartoon motion, hand-drawn diagrams, and crisp sound effects — all rendered right on your Mac!"
+    sfx:
+      - { name: boing, at: 0.25, volume: 0.55 }
+      - { name: pop, at: 1.15, volume: 0.50 }
+      - { name: chime, at: 3.10, volume: 0.55 }
+    visual:
+      type: cartoon_scene
+      setting: studio
+      speaker: "Sam"
+      bubble: "Boom! Cartoon motion, diagrams & SFX — 100% local!"
+      transition_in: iris
+      transition_out: fade
+      character:
+        name: "Sam"
+        side: right
+        pose: jump
+        shirt_color: "#f59e0b"
+        skin_color: "#f1c27d"
+        hair_color: "#451a03"
+      partner:
+        shirt_color: "#2563eb"
+        skin_color: "#fde2c4"
+        hair_color: "#1e293b"

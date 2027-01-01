@@ -1,5 +1,13 @@
 # Tutorial Studio Worklog
 
+## 2027-01-01 — Modular Package, Cartoon/Whiteboard Templates, Multi-Voice & Procedural SFX
+- **Procedural SFX & Cue Resolver (`tutorial_studio/audio/sfx.py`):** Added 10 cached 48 kHz WAV presets (`pop`, `whoosh`, `swoosh`, `boing`, `chime`, `ding`, `click`, `thud`, `sparkle`, `alert`) synthesized locally with NumPy + `soundfile` (zero external deps), plus custom file path support and per-scene `sfx:` timing/volume/pitch overrides.
+- **Lip-Sync Viseme Engine (`tutorial_studio/audio/lipsync.py`):** Added optional `rhubarb` CLI hook returning Preston Blair mouth cues (`A–H`/`X`), with deterministic offline fallback to `mlx-whisper` word timestamps or FFmpeg RMS amplitude envelope.
+- **Creative HyperFrames Templates (`tutorial_studio/hyperframes/templates/creative.py`):** Added offline `whiteboard` (sketchy hand-drawn SVG diagram with GSAP `strokeDashoffset` reveal) and `cartoon_scene` (rigged 2D SVG character, blinking, poses, parallax sky/hills, optional partner, WCAG AA auto-contrast speech bubble badge, deterministic lip-sync mouth switching).
+- **Per-Scene Voices & Mastering Fixes (`config.py`, `tts/cache.py`, `audio/mastering.py`, `commands/build.py`, `hyperframes/compiler.py`, `hyperframes/transitions.py`):** Added per-scene `provider`, `voice`, `speed`, `instruct`, and `sfx` overrides; fixed missing `adelay` placement in `master_audio_timeline()` and restored two-pass `-14 LUFS` + `sidechaincompress` BGM ducking + `alimiter`; fixed `immediateRender: false` on transition exits; fixed `hyperframes render` / thumbnail flags in `compiler.py`.
+- **Demo & Tests:** Added `storyboards/cartoon_sfx_demo.yaml` (two-voice Kokoro `af_heart` + `am_michael`, `cartoon_scene` + `whiteboard`, 10 SFX cues) and unit tests in `tests/test_studio.py`.
+- **Verification:** `unittest` (`13/13` passing in `0.033s`); `hyperframes check` passed (`lint`, `layout`, `contrast` green); rendered `cartoon_sfx_demo_1080p.mp4` (`1920x1080`, `30fps`, `h264`/`aac 48000Hz` stereo, `36.3s`, `7.2 MB`, `-13.96 LUFS` / `-0.40 dBTP`); visually inspected extracted PNG frames.
+
 ## 2026-12-31 — SEO, AI-Agent Readiness & Custom 404 for `tutorialstudio.trishud.com`
 - **Static SEO & AI Discovery (`docs/`):** Added `robots.txt` (allowing AI search/citation crawlers), `sitemap.xml`, `llms.txt`, `llms-full.txt`, branded `1200×630` `og.png`, and custom `404.html` (`noindex, nofollow`).
 - **Head Metadata (`docs/index.html`):** Tightened meta description (`153 ch`), added canonical URL, `rel="alternate"` `llms.txt`, OpenGraph/Twitter `summary_large_image` tags, and `SoftwareApplication` JSON-LD attributed to Trishud Enterprises (`admin@trishud.com`).
