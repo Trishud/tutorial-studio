@@ -1,5 +1,11 @@
 # Tutorial Studio Worklog
 
+## 2027-01-01 (Part 2) — Cartoon Framing Polish, Procedural BGM Beds & Restored SRT Test
+- **Cartoon Framing (`tutorial_studio/hyperframes/templates/creative.py`):** Moved sun and clouds higher and lowered `.ct-bubble` so the speech bubble stays completely clear of the sky elements in both `16:9` and `9:16`.
+- **Procedural BGM Generator (`tutorial_studio/audio/bgm.py`, `audio/__init__.py`, `commands/build.py`):** Added local stereo 48 kHz NumPy synth pad loops (`warm`, `upbeat`, `calm`) usable via `audio.bgm: "auto:warm"` or `--bgm auto:upbeat` with SHA-256 caching and zero external audio files required.
+- **Restored SRT Test & BGM Test (`tests/test_studio.py`):** Replaced placeholder `test_build_srt_cues_timings` with real `write_srt_and_chapters()` assertions and added `test_procedural_bgm_generation`.
+- **Verification:** `unittest` (`14/14` passing in `0.059s`).
+
 ## 2027-01-01 — Modular Package, Cartoon/Whiteboard Templates, Multi-Voice & Procedural SFX
 - **Procedural SFX & Cue Resolver (`tutorial_studio/audio/sfx.py`):** Added 10 cached 48 kHz WAV presets (`pop`, `whoosh`, `swoosh`, `boing`, `chime`, `ding`, `click`, `thud`, `sparkle`, `alert`) synthesized locally with NumPy + `soundfile` (zero external deps), plus custom file path support and per-scene `sfx:` timing/volume/pitch overrides.
 - **Lip-Sync Viseme Engine (`tutorial_studio/audio/lipsync.py`):** Added optional `rhubarb` CLI hook returning Preston Blair mouth cues (`A–H`/`X`), with deterministic offline fallback to `mlx-whisper` word timestamps or FFmpeg RMS amplitude envelope.

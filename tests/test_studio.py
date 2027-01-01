@@ -17,7 +17,8 @@ from tutorial_studio.config import BrandTheme, RecordedScene, SceneSpec
 from tutorial_studio.utils.fs import _load_brand_override
 from tutorial_studio.storyboard.loader import validate_storyboard
 from tutorial_studio.ui.server import run_server as start_server
-from tutorial_studio.audio.captions import build_karaoke_cues_from_words
+from tutorial_studio.audio.captions import build_karaoke_cues_from_words, write_srt_and_chapters
+from tutorial_studio.audio.bgm import SUPPORTED_BGM_PRESETS, ensure_procedural_bgm
 from tutorial_studio.utils.ffmpeg import get_h264_encoder_args
 from tutorial_studio.utils.fs import sanitize_filename_token
 from tutorial_studio.tts.cache import apply_pronunciation
@@ -54,9 +55,48 @@ class TutorialStudioTests(unittest.TestCase):
         self.assertEqual(sanitize_filename_token("   ", "fallback"), "fallback")
 
     def test_build_srt_cues_timings(self) -> None:
-        # This test needs the old build_srt_cues function which has been replaced
-        # Skip for now
-        pass
+        brand = BrandTheme(name="Demo", tagline="Test", logo_letter="D", accent_color="#2563eb", accent_dark="#1d4ed8", website="https://example.com")
+        sc = RecordedScene(
+            spec=SceneSpec(id="01_intro", title="Intro", narration="First scene line."),
+            audio_path=Path("dummy.mp3"),
+            audio_duration=2.5,
+            start_sec=0.0,
+            end_sec=3.0,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out_srt = Path(tmp) / "demo.srt"
+            out_desc = Path(tmp) / "demo_youtube.txt"
+            cues = write_srt_and_chapters(
+                out_srt,
+                out_desc,
+                brand=brand,
+                video_title="Demo Title",
+                description_body="Demo body",
+                tags="Demo",
+                intro_narration="Welcome aboard.",
+                intro_duration=2.0,
+                intro_audio_duration=1.5,
+                outro_narration="Thanks for watching.",
+                outro_start=5.0,
+                outro_duration=2.2,
+                outro_audio_duration=1.8,
+                scenes=[sc],
+            )
+            self.assertEqual(len(cues), 3)
+            self.assertTrue(out_srt.exists())
+            self.assertTrue(out_desc.exists())
+            self.assertLess(cues[0]["start"], cues[1]["start"])
+            self.assertLess(cues[1]["start"], cues[2]["start"])
+
+    def test_procedural_bgm_generation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+            for preset in SUPPORTED_BGM_PRESETS:
+                wav = ensure_procedural_bgm(preset, cache_dir, loop_seconds=4.0)
+                self.assertTrue(wav.exists())
+                self.assertGreater(wav.stat().st_size, 5000)
+            with self.assertRaises(ValueError):
+                ensure_procedural_bgm("death_metal_unknown", cache_dir)
 
     def test_load_brand_override_supports_nested_and_flat(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

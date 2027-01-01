@@ -27,6 +27,7 @@ from tutorial_studio.audio import (
     write_srt_and_chapters,
     burn_captions_on_video,
     build_karaoke_timeline,
+    ensure_procedural_bgm,
     extract_mouth_cues,
     resolve_scene_sfx,
 )
@@ -161,15 +162,20 @@ def build_storyboard(args: argparse.Namespace) -> None:
     pronunciation = audio_cfg.pronunciation
     instruct = audio_cfg.instruct
 
-    # BGM
+    # BGM (supports external file path or procedural "auto:warm" / "auto:upbeat" / "auto:calm")
     bgm_path: Path | None = None
-    if args.bgm:
-        bgm_path = Path(args.bgm).expanduser().resolve()
-    elif audio_cfg.bgm:
-        raw_bgm = Path(str(audio_cfg.bgm)).expanduser()
-        bgm_path = raw_bgm.resolve() if raw_bgm.is_absolute() else (sb_path.parent / raw_bgm).resolve()
-    if bgm_path is not None and not bgm_path.exists():
-        raise SystemExit(f"Background music file not found: {bgm_path}")
+    raw_bgm_spec = args.bgm or audio_cfg.bgm
+    if raw_bgm_spec:
+        spec_str = str(raw_bgm_spec).strip()
+        if spec_str.lower().startswith("auto:"):
+            preset = spec_str.split(":", 1)[1].strip() or "warm"
+            bgm_path = ensure_procedural_bgm(preset, cache_dir)
+            print(f"🎵 Generated procedural BGM bed ({preset})", flush=True)
+        else:
+            raw_bgm = Path(spec_str).expanduser()
+            bgm_path = raw_bgm.resolve() if raw_bgm.is_absolute() else (sb_path.parent / raw_bgm).resolve()
+            if not bgm_path.exists():
+                raise SystemExit(f"Background music file not found: {bgm_path}")
 
     intro_cfg = storyboard.intro
     outro_cfg = storyboard.outro

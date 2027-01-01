@@ -455,7 +455,7 @@ def render_cartoon_scene_template(
         f"#{comp_id}-stage", duration, trans_in=trans_in, trans_out=trans_out, width=width, height=height
     )
     all_tweens = "\n      ".join(trans_tweens + tweens)
-    bubble_top = 170 if (is_vertical or partner_svg) else 190
+    bubble_top = 185 if (is_vertical or partner_svg) else 225
     hill_y = int(height * 0.72)
 
     return f"""<template>
@@ -491,10 +491,10 @@ def render_cartoon_scene_template(
   <div id="root" data-composition-id="{comp_id}" data-width="{width}" data-height="{height}">
     <div id="{comp_id}-stage">
       <svg class="ct-svg" viewBox="0 0 {width} {height}">
-        <circle cx="{width * 0.84:.0f}" cy="{height * 0.16:.0f}" r="{86 if is_vertical else 96}" fill="{sun_col}" />
+        <circle cx="{width * 0.88:.0f}" cy="{height * 0.105:.0f}" r="{62 if is_vertical else 68}" fill="{sun_col}" />
         <g id="{comp_id}-clouds" opacity="0.88">
-          <path d="M 120 180 Q 150 130 210 145 Q 250 110 300 145 Q 345 140 355 180 Z" fill="#ffffff" />
-          <path d="M {width * 0.56:.0f} 230 Q {width * 0.59:.0f} 190 {width * 0.64:.0f} 205 Q {width * 0.68:.0f} 175 {width * 0.73:.0f} 210 Q {width * 0.77:.0f} 205 {width * 0.78:.0f} 230 Z" fill="#ffffff" />
+          <path d="M 110 130 Q 135 88 185 100 Q 220 72 260 100 Q 295 96 305 130 Z" fill="#ffffff" />
+          <path d="M {width * 0.56:.0f} 138 Q {width * 0.585:.0f} 102 {width * 0.625:.0f} 116 Q {width * 0.66:.0f} 88 {width * 0.70:.0f} 118 Q {width * 0.73:.0f} 114 {width * 0.74:.0f} 138 Z" fill="#ffffff" />
         </g>
         <path d="M 0 {hill_y} Q {width * 0.25:.0f} {hill_y - 95} {width * 0.55:.0f} {hill_y + 10} T {width} {hill_y - 25} L {width} {height} L 0 {height} Z" fill="{hill_bg}" />
         <path d="M 0 {hill_y + 65} Q {width * 0.4:.0f} {hill_y + 20} {width} {hill_y + 85} L {width} {height} L 0 {height} Z" fill="{hill_fg}" />
